@@ -12,4 +12,4 @@
 
 ### 설치 인증 안내
 
-이 Release의 PKG는 Apple Developer ID 서명·공증이 없습니다. 차단되면 [인증되지 않은 PKG 설치 안내](docs/UNSIGNED_INSTALL.md)에 따라 시스템 설정의 **그래도 열기**를 승인하거나, 체크섬 확인 후 해당 PKG만 터미널로 설치하세요.
+이 Release의 PKG는 Apple Developer ID 서명·공증이 없습니다. 차단되면 [인증되지 않은 PKG 설치 안내](https://github.com/esp6662266/galaxy-mirroring-system/blob/main/docs/UNSIGNED_INSTALL.md)에 따라 시스템 설정의 **그래도 열기**를 승인하거나, 체크섬 확인 후 해당 PKG만 터미널로 설치하세요.
