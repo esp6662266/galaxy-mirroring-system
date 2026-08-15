@@ -32,7 +32,19 @@ USB로 연결한 Galaxy 스마트폰을 Mac에서 빠르게 제어하기 위한 
 5. USB로 연결한 뒤 스마트폰의 “이 컴퓨터에서 USB 디버깅을 허용하시겠습니까?” 창을 승인합니다.
 6. 미러링이 자동 실행됩니다. `미러링 모드` 창 또는 메뉴 막대의 `미러링 ▾`에서 프로필을 고릅니다.
 
-서명되지 않은 개인 배포용 패키지라 macOS가 막을 수 있습니다. 이 경우 Finder에서 PKG를 **Control-클릭 → 열기**로 실행하세요. 설치 파일 SHA-256은 Release 설명과 [`CHECKSUMS.txt`](CHECKSUMS.txt)에서 확인할 수 있습니다.
+### “확인되지 않은 개발자”로 차단될 때
+
+현재 PKG는 Apple Developer ID 서명과 공증이 없는 개인 배포용입니다. 먼저 PKG를 한 번 실행한 다음 **시스템 설정 → 개인정보 보호 및 보안 → 보안 → 그래도 열기**를 누르고 Mac 로그인 암호 또는 Touch ID로 승인하세요.
+
+최신 macOS에서 위 버튼으로도 열리지 않으면, 터미널에서 다운로드한 **이 PKG 파일 하나만** 명시적으로 설치할 수 있습니다.
+
+```bash
+cd "$HOME/Downloads"
+xattr -d com.apple.quarantine Galaxy-Mirroring-System-Installer-1.0.0.pkg 2>/dev/null || true
+sudo installer -allowUntrusted -pkg Galaxy-Mirroring-System-Installer-1.0.0.pkg -target /
+```
+
+관리자 암호를 입력할 때 터미널에는 글자가 표시되지 않지만 정상입니다. 설치 파일 SHA-256은 Release 설명과 [`CHECKSUMS.txt`](CHECKSUMS.txt)에서 먼저 확인하세요.
 
 ## 프로필
 
@@ -86,7 +98,7 @@ Android 11 이상인지 확인하고, 해당 앱이 오디오 캡처를 허용�
 ~/Library/LaunchAgents/com.kimbumjoo.scrcpy-mode-menu.plist
 ```
 
-자세한 구현 사양은 [`docs/SPECIFICATIONS.md`](docs/SPECIFICATIONS.md), 직접 빌드하는 방법은 [`Installer/README.md`](Installer/README.md)를 참고하세요.
+자세한 구현 사양은 [`docs/SPECIFICATIONS.md`](docs/SPECIFICATIONS.md), 인증 차단 해결은 [`docs/UNSIGNED_INSTALL.md`](docs/UNSIGNED_INSTALL.md), 직접 빌드하는 방법은 [`Installer/README.md`](Installer/README.md)를 참고하세요.
 
 ## 라이선스
 
