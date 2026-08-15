@@ -1,0 +1,39 @@
+#!/bin/zsh
+
+set -eu
+
+CONSOLE_USER=$(/usr/bin/stat -f '%Su' /dev/console)
+if [[ -z "$CONSOLE_USER" || "$CONSOLE_USER" == "root" || "$CONSOLE_USER" == "loginwindow" ]]; then
+  exit 0
+fi
+
+USER_ID=$(/usr/bin/id -u "$CONSOLE_USER")
+USER_GROUP=$(/usr/bin/id -gn "$CONSOLE_USER")
+USER_HOME=$(/usr/bin/dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory | /usr/bin/awk '{print $2}')
+INSTALL_ROOT="/Library/Application Support/Galaxy Mirror"
+SUPPORT_DIR="$USER_HOME/Library/Application Support/scrcpy-auto"
+AGENT_DIR="$USER_HOME/Library/LaunchAgents"
+LOG_DIR="$USER_HOME/Library/Logs"
+
+/bin/mkdir -p "$SUPPORT_DIR" "$AGENT_DIR" "$LOG_DIR"
+/usr/bin/install -m 755 "$INSTALL_ROOT/templates/scrcpy-auto.sh" "$SUPPORT_DIR/scrcpy-auto.sh"
+
+if [[ ! -f "$SUPPORT_DIR/mode" ]]; then
+  /usr/bin/printf 'balanced\n' > "$SUPPORT_DIR/mode"
+fi
+
+/usr/bin/sed "s|__HOME__|$USER_HOME|g" "$INSTALL_ROOT/templates/com.kimbumjoo.scrcpy-auto.plist.in" > "$AGENT_DIR/com.kimbumjoo.scrcpy-auto.plist"
+/usr/bin/sed "s|__HOME__|$USER_HOME|g" "$INSTALL_ROOT/templates/com.kimbumjoo.scrcpy-mode-menu.plist.in" > "$AGENT_DIR/com.kimbumjoo.scrcpy-mode-menu.plist"
+
+/usr/sbin/chown -R "$CONSOLE_USER:$USER_GROUP" "$SUPPORT_DIR"
+/usr/sbin/chown "$CONSOLE_USER:$USER_GROUP" "$AGENT_DIR/com.kimbumjoo.scrcpy-auto.plist" "$AGENT_DIR/com.kimbumjoo.scrcpy-mode-menu.plist"
+
+/bin/launchctl bootout "gui/$USER_ID/com.kimbumjoo.scrcpy-auto" 2>/dev/null || true
+/bin/launchctl bootout "gui/$USER_ID/com.kimbumjoo.scrcpy-mode-menu" 2>/dev/null || true
+/usr/bin/pkill -u "$USER_ID" -x scrcpy 2>/dev/null || true
+/usr/bin/pkill -u "$USER_ID" -f '/Applications/Scrcpy Mirror Modes.app/Contents/MacOS/ScrcpyModeMenu' 2>/dev/null || true
+
+/bin/launchctl bootstrap "gui/$USER_ID" "$AGENT_DIR/com.kimbumjoo.scrcpy-auto.plist"
+/bin/launchctl bootstrap "gui/$USER_ID" "$AGENT_DIR/com.kimbumjoo.scrcpy-mode-menu.plist"
+
+exit 0
