@@ -25,6 +25,8 @@ USB로 연결한 Galaxy 스마트폰을 Mac에서 빠르게 제어하기 위한 
 
 ## 설치
 
+> 설치 인증 경고가 나오면 먼저 **[`INSTALL_HELP.md`](INSTALL_HELP.md) — 설치가 차단될 때 따라 하기**를 확인하세요.
+
 1. [최신 Release](https://github.com/esp6662266/galaxy-mirroring-system/releases/latest)에서 `Galaxy-Mirroring-System-Installer-1.0.0.pkg`를 받습니다.
 2. PKG 파일을 실행하고 macOS 관리자 암호를 입력합니다.
 3. 스마트폰에서 **설정 → 휴대전화 정보 → 소프트웨어 정보 → 빌드번호**를 7번 눌러 개발자 옵션을 엽니다.
